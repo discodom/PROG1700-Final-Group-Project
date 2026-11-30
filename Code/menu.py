@@ -31,7 +31,7 @@ def view_reports():
 
 def user_choice():
     try:
-        number = int(input(f"Enter your choice (1-5): {Green}").strip())
+        number = int(input(f"Enter your choice (1-5):").strip())
 
         if number > 5:
             print("Please choose options 1 through 5.")

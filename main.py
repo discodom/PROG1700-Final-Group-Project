@@ -1,5 +1,9 @@
 # Main file for our project!!!
 import Code.menu
+import Code.doctors
+import Code.patients
+import Code.appointments
+import Code.reports
 
 
 def main():
