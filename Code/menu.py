@@ -26,7 +26,7 @@ def show_menu():
 def patient_management():
     print("Waiting for this to be implemented")
     create_patient_system()
-    time.sleep(2)
+
 
 def doctor_management():
     print("Waiting for this to be implemented")
