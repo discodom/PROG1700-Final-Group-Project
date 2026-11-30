@@ -4,7 +4,7 @@ import Code.doctors
 import Code.patients
 import Code.appointments
 import Code.reports
-
+import Code.recordSearchFuction
 
 def main():
     Code.menu.run_menu()
