@@ -3,7 +3,17 @@
 #W0534133
 #I am the only contributer to this file currently.
 #2026-11-24
-import time 
+# ----------------------------------------------------------------
+
+# File imports representing each management system.
+import patients
+import doctors
+import appointments
+import reports
+
+# Other imports for menu functionality.
+import time
+
 
 def show_menu():
     print("1. Manage Patients")
