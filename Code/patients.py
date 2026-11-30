@@ -7,7 +7,7 @@ record."""
 # --------------------------------------------------------------------------------------
 
 # Initializing global variables for common values across functions.
-file_name = 'PatientMaster.txt'
+FILE_NAME = 'PatientMaster.txt'
 
 # To be assigned user input()
 patient_name = ''
@@ -22,11 +22,12 @@ def create_patient_system(): # Creating record system if it does not exist.
     file_created = True
 
     try:
-        with open(file_name, 'x') as x_file:
+        with open(FILE_NAME, 'x') as x_file:
             pass
         file_created = True
         print('Records file created.')
     except FileExistsError:
         file_created = False
         print('PatientMaster.txt already exists.')
-create_patient_system()
+    except Exception:
+        print('Something went wrong! Please try again.')
