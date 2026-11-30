@@ -13,7 +13,7 @@ import Code.reports
 
 # Other imports for menu functionality.
 import time
-
+import sys
 
 def show_menu():
     print("1. Manage Patients")
@@ -24,9 +24,27 @@ def show_menu():
 
 
 def patient_management():
-    print("Waiting for this to be implemented")
+    print('\nWould you like to create PatientMaster.txt? (Y/N)')
+    print('This command will not overwrite existing files.')
+
+    while True:
+
+        user_bool = input().strip().upper()
+
+        if user_bool == '':
+            print('Input cannot be empty, please enter Y/N.')
+            continue
+        if not user_bool in['Y','N']:
+            print('Invalid input. Please enter "Y" or "N".')
+            continue
+        if user_bool == 'N':
+            sys.exit()
+        else:
+            break
+
+    time.sleep(1)
     Code.patients.create_patient_system()
-    time.sleep(2)
+    
 
 def doctor_management():
     print("Waiting for this to be implemented")
@@ -66,6 +84,13 @@ def user_choice():
 
 def run_menu():
     while True:
+
+        print('='*25)
+        print('Clinic Management System Menu')
+        print('='*25)
+
+        print('\n')
+
         show_menu()
         userchoice = user_choice()
 

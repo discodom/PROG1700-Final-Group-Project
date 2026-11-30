@@ -19,15 +19,11 @@ birth_date = ''
 def create_patient_system(): # Creating record system if it does not exist.
     global file_name
 
-    file_created = True
-
     try:
         with open(FILE_NAME, 'x') as x_file:
             pass
-        file_created = True
-        print('Records file created.')
+        print('----- Records file created. -----')
     except FileExistsError:
-        file_created = False
-        print('PatientMaster.txt already exists.')
+        print('----- PatientMaster.txt already exists. -----\n')
     except Exception:
-        print('Something went wrong! Please try again.')
+        print('----- Something went wrong! Please try again. -----')
