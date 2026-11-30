@@ -6,10 +6,10 @@
 # ----------------------------------------------------------------
 
 # File imports representing each management system.
-import patients
-import doctors
-import appointments
-import reports
+import Code.patients
+import Code.doctors
+import Code.appointments
+import Code.reports
 
 # Other imports for menu functionality.
 import time
