@@ -21,10 +21,6 @@ def create_patient_system(): # Creating record system if it does not exist.
 
     file_created = True
 
-    patients = [
-        
-    ]
-
     try:
         with open(file_name, 'x') as x_file:
             pass
