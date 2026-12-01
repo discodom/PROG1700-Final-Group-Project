@@ -18,8 +18,17 @@ def rec_imp(file_path):
     except FileNotFoundError:
         print(f"File '{file_path}' not found.")
         return []
-def rec_ser(records):
     
+def rec_ser(records):
+    word = input("Search for:").strip().lower()
+    if not word:
+        print("Please enter a search term.")
+        return []
+    
+    match_record = []
+    for i in range(len(records)):
+        if word in records[i].lower():
+            match_record.append(records[i])
+    return match_record
 
-        
-   
+def record_choose():
