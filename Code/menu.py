@@ -10,7 +10,7 @@ import Code.patients
 import Code.doctors
 import Code.appointments
 import Code.reports
-
+import Code.recordSearchFuction
 # Other imports for menu functionality.
 import time
 
@@ -24,13 +24,10 @@ def show_menu():
 
 
 def patient_management():
-    print("Waiting for this to be implemented")
-    Code.patients.create_patient_system()
-    time.sleep(2)
+
 
 def doctor_management():
-    print("Waiting for this to be implemented")
-    time.sleep(2)
+    
 
 def schedule_appointments():
     print("Waiting for this to be implemented")
