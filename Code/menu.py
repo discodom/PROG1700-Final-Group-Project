@@ -1,7 +1,7 @@
 #Dominic Radley
 #Final Project - PROG1700
 #W0534133
-#I am the only contributer to this file currently.
+#Contributors: Dominic, Daniel <----- (don't forget to add your name here Oz)
 #2026-11-24
 # ----------------------------------------------------------------
 
@@ -24,26 +24,9 @@ def show_menu():
 
 
 def patient_management():
-    print('\nWould you like to create PatientMaster.txt? (Y/N)')
-    print('This command will not overwrite existing files.')
-
-    while True:
-
-        user_bool = input().strip().upper()
-
-        if user_bool == '':
-            print('Input cannot be empty, please enter Y/N.')
-            continue
-        if not user_bool in['Y','N']:
-            print('Invalid input. Please enter "Y" or "N".')
-            continue
-        if user_bool == 'N':
-            sys.exit()
-        else:
-            break
-
-    time.sleep(1)
+    # --- Write management menu to navigate ---
     Code.patients.create_patient_system()
+    Code.patients.create_patient_record()
     
 
 def doctor_management():

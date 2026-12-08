@@ -8,10 +8,11 @@ record."""
 
 from datetime import datetime # Library for date validation.
 
-# Initializing file name constant variable.s
-FILE_NAME = 'PatientMaster.txt'
+# ============================== Defining Functions ===========================================================================
 
-def create_patient_system(FILE_NAME): # Creating record system file if it does not exist.
+def create_patient_system(): # Creating record system file if it does not exist.
+
+    FILE_NAME = 'PatientMaster.txt'
 
     try:
         with open(FILE_NAME, 'x') as x_file: # Creates patient records file.
@@ -22,13 +23,15 @@ def create_patient_system(FILE_NAME): # Creating record system file if it does n
     except Exception:
         print('----- Something went wrong! Please try again. -----')
 
-# =========================================================================================================
 def append_record(info, value): # Takes patient info name, patient info value as parameters.
+
+    FILE_NAME = 'PatientMaster.txt'
+
     try:
         with open(FILE_NAME, 'a') as file: # Opening in append mode so as to not overwrite file contents.
 
             # ---- USE .SEEK() METHOD HERE?? Look into a way to seperate each record... -----
-            
+
             file.write(f'{info}: {value}\n')
     except Exception:
         print('Something went wrong, please try again.')
@@ -109,7 +112,7 @@ def name_format(): # Validates name input.
             continue
         else:
             return name
-# ========================================================================================================
+# ================================== Creating Patient Records ======================================================================
 def create_patient_record(): # Continously creating a new patient record until user decides to stop.
 
     print('*Note: Information is saved as its entered; cancelling patient creation does not data writing to the file.')
