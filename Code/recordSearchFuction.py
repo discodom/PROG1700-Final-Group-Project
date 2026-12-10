@@ -54,18 +54,149 @@ def rec_mod(records, location):
         records[location] = newln 
 
 def rec_del(records, location):
-    conf=input("Are you sure you want to permenently delete this record? (y/n):").strip().lower()
+    conf=input("---Are you sure you want to permanently delete this record? (y/n):---").strip().lower()
     if conf == "y":
         records.pop(location)
-        print("The record was deleted successfully.")
+        print("---The record has been deleted successfully.---")
     else: 
-        print("Nothing has been changed.")
+        print("---Nothing has been changed.---")
 
 def rec_save(file_path, records):
     file = open(file_path, 'w')
     for line in records:
         file.write(line + '\n')
     file.close()
+
+def group_patient_records(lines):
+    records = []
+    for line in lines:
+        if line.startswith("Name: "):
+            records.append([line])
+        elif len(records) > 0:
+            records[-1].append(line)
+    return records
+
+
+def find_patient_records(records, full_name):
+    wanted = " ".join(full_name.split()).lower()
+    matches = []
+    for record in records:
+        name_line = record[0]
+        name = name_line[6:]
+        name = " ".join(name.split()).lower()
+        if name == wanted:
+            matches.append(record)
+    return matches
+
+
+def search_patient_by_name(file_path):
+    word = input("Enter the patient's full name:").strip()
+    if word == "":
+        print("Please enter a full name.")
+        return
+
+    lines = rec_imp(file_path)
+    records = group_patient_records(lines)
+    matches = find_patient_records(records, word)
+    count = len(matches)
+
+    if count == 0:
+        print("No patient found with that full name.")
+    elif count == 1:
+        for line in matches[0]:
+            print(line)
+    else:
+        print("Error: " + str(count) + " patients share that full name.")
+        for record in matches:
+            for line in record:
+                print(line)
+            print()
+
+
+def delete_patient_by_name(file_path):
+    word = input("Enter the patient's full name:").strip()
+    if word == "":
+        print("Please enter a full name.")
+        return
+
+    lines = rec_imp(file_path)
+    records = group_patient_records(lines)
+    matches = find_patient_records(records, word)
+    count = len(matches)
+
+    if count == 0:
+        print("No patient found with that full name.")
+        return
+
+    if count > 1:
+        print("Error: " + str(count) + " patients share that full name. Nothing was deleted.")
+        for record in matches:
+            for line in record:
+                print(line)
+            print()
+        return
+
+    for line in matches[0]:
+        print(line)
+    confirm = input("Are you sure you want to permanently delete this patient? (y/n):").strip().lower()
+    if confirm != "y":
+        print("Nothing has been changed.")
+        return
+
+    kept_lines = []
+    for record in records:
+        if record is not matches[0]:
+            for line in record:
+                kept_lines.append(line)
+    rec_save(file_path, kept_lines)
+    print("The patient record has been deleted successfully.")
+
+
+def modify_patient_by_name(file_path):
+    word = input("Enter the patient's full name:").strip()
+    if word == "":
+        print("Please enter a full name.")
+        return
+
+    lines = rec_imp(file_path)
+    records = group_patient_records(lines)
+    matches = find_patient_records(records, word)
+    count = len(matches)
+
+    if count == 0:
+        print("No patient found with that full name.")
+        return
+
+    if count > 1:
+        print("Error: " + str(count) + " patients share that full name. Nothing was changed.")
+        for record in matches:
+            for line in record:
+                print(line)
+            print()
+        return
+
+    new_record = []
+    for line in matches[0]:
+        parts = line.split(": ", 1)
+        label = parts[0]
+        old_value = parts[1]
+        new_value = input(label + " (" + old_value + "), press Enter to keep, or enter a new value: ").strip()
+        if new_value == "":
+            new_record.append(line)
+        else:
+            new_record.append(label + ": " + new_value)
+
+    kept_lines = []
+    for record in records:
+        if record is matches[0]:
+            for line in new_record:
+                kept_lines.append(line)
+        else:
+            for line in record:
+                kept_lines.append(line)
+    rec_save(file_path, kept_lines)
+    print("The patient record has been updated.")
+
 
 def menu():
     print("1. Search")
@@ -88,6 +219,15 @@ def menu():
         file_path = RECORDS["Doctors"]
     elif type_choice == "3":
         file_path = RECORDS["Appointments"]
+    if choice == "1" and type_choice == "1":
+        search_patient_by_name(file_path)
+        return
+    if choice == "2" and type_choice == "1":
+        modify_patient_by_name(file_path)
+        return
+    if choice == "3" and type_choice == "1":
+        delete_patient_by_name(file_path)
+        return
     records = rec_imp(file_path)
    
     if choice == "1":
