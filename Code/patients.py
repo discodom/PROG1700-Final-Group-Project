@@ -11,8 +11,8 @@ from datetime import datetime # Library for date validation.
 # ============================== Defining Functions ===========================================================================
 
 def create_patient_system(): # Creating record system file if it does not exist.
-
-    FILE_NAME = 'PatientMaster.txt'
+# Moved the file inside data folder -Dom
+    FILE_NAME = 'data/PatientMaster.txt'
 
     try:
         with open(FILE_NAME, 'x') as x_file: # Creates patient records file.
@@ -24,7 +24,7 @@ def create_patient_system(): # Creating record system file if it does not exist.
 
 def append_record(info, value): # Takes patient info name, patient info value as parameters.
 
-    FILE_NAME = 'PatientMaster.txt'
+    FILE_NAME = 'data/PatientMaster.txt'
 
     try:
         with open(FILE_NAME, 'a') as file: # Opening in append mode so as to not overwrite file contents.
@@ -113,8 +113,8 @@ def name_format(): # Validates name input.
             return name
 # ================================== Creating Patient Records ======================================================================
 def create_patient_record(): # Continously creating a new patient record until user decides to stop.
-
-    print('*Note: Information is saved as its entered; cancelling patient creation does not data writing to the file.')
+# fixed issue with wrong grammar - Dom
+    print('*Note: Information is saved as its entered; cancelling patient creation does not cancel data writing to the file.')
 
     while True: # Validation loop for record creation prompt.
 

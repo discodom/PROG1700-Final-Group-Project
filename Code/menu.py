@@ -1,4 +1,4 @@
-#Dominic Radley
+#Main Creator of File: Dominic Radley
 #Final Project - PROG1700
 #W0534133
 #Contributors: Dominic, Daniel <----- (don't forget to add your name here Oz)
@@ -10,17 +10,23 @@ import Code.patients
 import Code.doctors
 import Code.appointments
 import Code.reports
+import Code.recordSearchFuction
 
 # Other imports for menu functionality.
 import time
 import sys
 
 def show_menu():
+    print("==============================")
+    print("Main Menu:")
+    print("")
     print("1. Manage Patients")
     print("2. Manage Doctors")
     print("3. Schedule Appointments")
     print("4. View Reports")
     print("5. Exit this application")
+    print("6. Search, Modify, or Delete Records")
+    print("==============================")
 
 
 def patient_management():
@@ -38,14 +44,14 @@ def schedule_appointments():
     time.sleep(2)
 def view_reports():
     print("Waiting for this to be implemented")
-    time.sleep(2)
+    
 
 
 def user_choice():
     try:
         number = int(input(f"Enter your choice (1-5):").strip())
 
-        if number > 5:
+        if number > 6:
             print("Please choose options 1 through 5.")
             return ""
 
@@ -88,5 +94,7 @@ def run_menu():
         elif userchoice == "5":
             print("Goodbye!")
             break
+        elif userchoice == "6":
+            Code.recordSearchFuction.menu()
         elif userchoice != "":
             print("Invalid choice. Please select a valid option.")
