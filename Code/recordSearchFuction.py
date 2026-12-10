@@ -35,18 +35,26 @@ def rec_ser(records):
     return match_record
 
 def record_choose(records):
-    matches = rec_ser(records)
-    if len(matches) == 0:
-        return None
-    choice = input("What record?").strip()
-    if not choice.isdigit():
-        print("Invalid input. Please enter a number.")
-        return None
-    number = int(choice)
-    if number < 1 or number > len(matches):
-        print("Invalid choice. Please select a valid record number.")
-        return None
-    return matches[number - 1]
+    while True:
+        matches = rec_ser(records)
+        if len(matches) == 0:
+            again = input("Search again? (y/n):").strip().lower()
+            if again != "y":
+                return None
+            continue
+
+        while True:
+            choice = input("What record? (number, or press Enter to search again):").strip()
+            if choice == "":
+                break  # back to the search step
+            if not choice.isdigit():
+                print("Invalid input. Please enter a number.")
+                continue
+            number = int(choice)
+            if number < 1 or number > len(matches):
+                print("Invalid choice. Please select a valid record number.")
+                continue
+            return matches[number - 1]
 
 def rec_mod(records, location):
     newln = input("Enter the record, with updated information. Don't forget to use commas.:").strip()
@@ -90,43 +98,62 @@ def find_patient_records(records, full_name):
 
 
 def search_patient_by_name(file_path):
-    word = input("Enter the patient's full name:").strip()
-    if word == "":
-        print("Please enter a full name.")
-        return
+    while True:
+        word = input("Enter the patient's full name:").strip()
+        if word == "":
+            print("Please enter a full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
 
-    lines = rec_imp(file_path)
-    records = group_patient_records(lines)
-    matches = find_patient_records(records, word)
-    count = len(matches)
+        lines = rec_imp(file_path)
+        records = group_patient_records(lines)
+        matches = find_patient_records(records, word)
+        count = len(matches)
 
-    if count == 0:
-        print("No patient found with that full name.")
-    elif count == 1:
-        for line in matches[0]:
-            print(line)
-    else:
-        print("Error: " + str(count) + " patients share that full name.")
-        for record in matches:
-            for line in record:
+        if count == 0:
+            print("No patient found with that full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
+
+        if count == 1:
+            for line in matches[0]:
                 print(line)
-            print()
+        else:
+            print("Error: " + str(count) + " patients share that full name.")
+            for record in matches:
+                for line in record:
+                    print(line)
+                print()
+        return
 
 
 def delete_patient_by_name(file_path):
-    word = input("Enter the patient's full name:").strip()
-    if word == "":
-        print("Please enter a full name.")
-        return
+    while True:
+        word = input("Enter the patient's full name:").strip()
+        if word == "":
+            print("Please enter a full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
 
-    lines = rec_imp(file_path)
-    records = group_patient_records(lines)
-    matches = find_patient_records(records, word)
-    count = len(matches)
+        lines = rec_imp(file_path)
+        records = group_patient_records(lines)
+        matches = find_patient_records(records, word)
+        count = len(matches)
 
-    if count == 0:
-        print("No patient found with that full name.")
-        return
+        if count == 0:
+            print("No patient found with that full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
+
+        break  # found something, so leave the loop
 
     if count > 1:
         print("Error: " + str(count) + " patients share that full name. Nothing was deleted.")
@@ -153,19 +180,28 @@ def delete_patient_by_name(file_path):
 
 
 def modify_patient_by_name(file_path):
-    word = input("Enter the patient's full name:").strip()
-    if word == "":
-        print("Please enter a full name.")
-        return
+    while True:
+        word = input("Enter the patient's full name:").strip()
+        if word == "":
+            print("Please enter a full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
 
-    lines = rec_imp(file_path)
-    records = group_patient_records(lines)
-    matches = find_patient_records(records, word)
-    count = len(matches)
+        lines = rec_imp(file_path)
+        records = group_patient_records(lines)
+        matches = find_patient_records(records, word)
+        count = len(matches)
 
-    if count == 0:
-        print("No patient found with that full name.")
-        return
+        if count == 0:
+            print("No patient found with that full name.")
+            again = input("Press Enter to try again, or Q to leave: ").strip().lower()
+            if again == "q":
+                return
+            continue
+
+        break  # found something, so leave the loop
 
     if count > 1:
         print("Error: " + str(count) + " patients share that full name. Nothing was changed.")
@@ -202,17 +238,20 @@ def menu():
     print("1. Search")
     print("2. Modify Records")
     print("3. Delete Records")
-    choice = input("Please choose an option (1-3):").strip()
+    while True:
+        choice = input("Please choose an option (1-3):").strip()
+        if choice in ["1", "2", "3"]:
+            break
+        print("Invalid choice. Please select a valid option.")
+
     print("1. Patients")
     print("2. Doctors")
     print("3. Appointments")
-    type_choice = input("What record type?(1-3):").strip()
-    if choice not in ["1", "2", "3"]:
-        print("Invalid choice. Please select a valid option.")
-        return
-    if type_choice not in ["1", "2", "3"]:
+    while True:
+        type_choice = input("What record type?(1-3):").strip()
+        if type_choice in ["1", "2", "3"]:
+            break
         print("Invalid choice. Please select a valid record type.")
-        return
     if type_choice == "1":
         file_path = RECORDS["Patients"]
     elif type_choice == "2":
