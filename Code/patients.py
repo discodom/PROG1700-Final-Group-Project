@@ -16,10 +16,9 @@ def create_patient_system(): # Creating record system file if it does not exist.
 
     try:
         with open(FILE_NAME, 'x') as x_file: # Creates patient records file.
-            x_file.write('-'*15)
             print('----- Records file created. -----')
     except FileExistsError:
-        print('----- PatientMaster.txt already exists. -----\n')
+        print('----- Remember: PatientMaster.txt already exists. -----\n') # This is not intended to stop the program, just to inform the user.
     except Exception:
         print('----- Something went wrong! Please try again. -----')
 
@@ -159,4 +158,3 @@ def create_patient_record(): # Continously creating a new patient record until u
 
             print('----- Patient record created successfully. -----\n')
             break
-create_patient_record()

@@ -1,0 +1,11 @@
+Name: Danny Ocean
+Age: 22
+Address: 232 no food for you
+Phone: 902-681-8008
+Date of birth: 1999-01-27
+Name: Sebastien Yatra
+Age: 32
+Address: 16 Miguel Rd.
+Phone: 565-909-1724
+Date of birth: 1992-01-27
+
