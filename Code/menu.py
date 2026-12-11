@@ -15,7 +15,7 @@ import Code.recordSearchFuction
 # Other imports for menu functionality.
 import time
 import sys
-
+#Print menu options
 def show_menu():
     print("==============================")
     print("Main Menu:")
@@ -65,7 +65,7 @@ def user_choice():
         return "5"
     #Assumes user wants to stop, as control + c is a console break
     #Provide supporting resouirce here 
-
+#Generic exception identifier
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
         return ""
