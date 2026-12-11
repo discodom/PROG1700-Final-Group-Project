@@ -86,7 +86,7 @@ def doctor_available():
     }
 
     # ask user to choose day of the week and 
-    print('0.) Save and Exit')
+    print('0.) Exit')
     print('1.) Monday')
     print('2.) Tuesday')
     print('3.) Wednesday')
@@ -94,7 +94,7 @@ def doctor_available():
     print('5.) Friday')
 
     while True:
-        print('Enter practitioner availability (1-5):')
+        print('Enter practitioner availability (1-5, 0 to exit record creation):')
 
         day_input = input().strip()
 
