@@ -27,9 +27,7 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
     # try:
     with open(FILE_NAME, 'a', newline='') as file: # Opening in append mode so as to not overwrite file contents.
 
-        file_writer = csv.writer(file)
-
-        file_writer.write(f'{info}: {value}\n') # To be used when append_record() is called.
+        file.write(f'{info}: {value}\n') # Writes the line to the file, same format as patients.py.
     # except Exception:
     #     print('Something went wrong, please try again.')
 

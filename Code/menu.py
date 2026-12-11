@@ -36,8 +36,8 @@ def patient_management():
     
 
 def doctor_management():
-    Code.patients.create_doctor_system()
-    Code.patients.create_doctor_record()
+    Code.doctors.create_doctor_system()
+    Code.doctors.create_doctor_record()
     time.sleep(2)
 
 def schedule_appointments():
