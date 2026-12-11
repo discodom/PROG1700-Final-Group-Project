@@ -170,4 +170,3 @@ def create_doctor_record():
 
             print('----- Patient record created successfully. -----\n')
             break
-create_doctor_record()
