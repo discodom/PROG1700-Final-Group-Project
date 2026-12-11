@@ -1,7 +1,7 @@
 #Main Creator of File: Dominic Radley
 #Final Project - PROG1700
 #W0534133
-#Contributors: Dominic, Daniel <----- (don't forget to add your name here Oz)
+#Contributors: Dominic, Daniel, Oz
 #2026-11-24
 # ----------------------------------------------------------------
 
