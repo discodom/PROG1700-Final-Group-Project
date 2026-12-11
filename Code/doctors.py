@@ -94,7 +94,7 @@ def doctor_available():
     print('5.) Friday')
 
     while True:
-        print('Enter practitioner availability (1-5, 0 to exit record creation):')
+        print('Enter practitioner availability (1-5, 0 to finish record creation):')
 
         day_input = input().strip()
 
@@ -115,13 +115,13 @@ def doctor_available():
             print('Please choose a listed option.')
             continue
 
-        day_input = int(day_input)
+        day_input = int(day_input) # Converting to int for key:value pair retrieval
 
         if day_input == 0:
             print('Exiting record creation...')
             break
         
-        # .pop() corresponding index from 'days' into 'availability'.
+        # append user input index from 'days' into 'availability' list.
         if days[day_input] in availability:
             print(f'{days[day_input]} has already been added to the record.')
 
