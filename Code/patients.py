@@ -19,8 +19,8 @@ def create_patient_system(): # Creating record system file if it does not exist.
             print('----- Records file created. -----')
     except FileExistsError:
         print('----- Remember: PatientMaster.txt already exists. -----\n') # This is not intended to stop the program, just to inform the user.
-    except Exception:
-        print('----- Something went wrong! Please try again. -----')
+    except Exception as e:
+        print(e)
 
 def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_patient_record().
 
@@ -30,8 +30,8 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
         with open(FILE_NAME, 'a') as file: # Opening in append mode so as to not overwrite file contents.
 
             file.write(f'{info}: {value}\n')
-    except Exception:
-        print('Something went wrong, please try again.')
+    except Exception as e:
+        print(e)
 
 def date_format(): # Validates date input using datetime library.
     while True:
@@ -48,6 +48,8 @@ def date_format(): # Validates date input using datetime library.
             except ValueError:
                 print('Invalid date format. Please try again')
                 continue
+            except Exception as e:
+                print(e)
 
 def address_format(): # Validates address input. Because addresses contain letters, numbers, and special characters, anything is valid.
     while True:
