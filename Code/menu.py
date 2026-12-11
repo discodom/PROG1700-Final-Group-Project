@@ -36,8 +36,8 @@ def patient_management():
     
 
 def doctor_management():
-    Code.patients.create_patient_system()
-    Code.patients.create_patient_record()
+    Code.patients.create_doctor_system()
+    Code.patients.create_doctor_record()
     time.sleep(2)
 
 def schedule_appointments():
@@ -46,8 +46,6 @@ def schedule_appointments():
 def view_reports():
     print("Waiting for this to be implemented")
     
-
-
 def user_choice():
     try:
         number = int(input(f"Enter your choice (1-5):").strip())
