@@ -36,7 +36,8 @@ def patient_management():
     
 
 def doctor_management():
-    print("Waiting for this to be implemented")
+    Code.patients.create_patient_system()
+    Code.patients.create_patient_record()
     time.sleep(2)
 
 def schedule_appointments():
