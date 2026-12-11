@@ -10,26 +10,26 @@ import csv
 
 def create_doctor_system(): # Creating record system file if it does not exist.
 
-    FILE_NAME = 'data/DoctorsDetails.csv'
+    FILE_NAME = 'data/DoctorDetails.csv'
 
     try:
         with open(FILE_NAME, 'x') as x_file: # Creates doctor records file.
             print('----- Records file created. -----')
     except FileExistsError:
         print('----- Remember: DoctorsDetail.csv already exists. -----\n') # This is not intended to stop the program, just to inform the user.
-    except Exception:
-        print('----- Something went wrong! Please try again. -----')
+    except Exception as e:
+        print(e)
 
-def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_patient_record().
+def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_doctor_record().
 
     FILE_NAME = 'data/DoctorDetails.csv'
 
-    # try:
-    with open(FILE_NAME, 'a', newline='') as file: # Opening in append mode so as to not overwrite file contents.
+    try:
+        with open(FILE_NAME, 'a', newline='') as file: # Opening in append mode so as to not overwrite file contents.
 
-        file.write(f'{info}: {value}\n') # Writes the line to the file, same format as patients.py.
-    # except Exception:
-    #     print('Something went wrong, please try again.')
+            file.write(f'{info}: {value}\n') # Writes the line to the file, same format as patients.py.
+    except Exception:
+        print('Something went wrong, please try again.')
 
 def doctor_name_format():
     while True:
@@ -45,7 +45,6 @@ def doctor_name_format():
             print('Name must be alphabetical, please try again.')
             continue
         return doctor_name
-    
 
 def specialty_format(): # Initiating and validating specialty input.
     while True:
@@ -66,7 +65,7 @@ def doctor_phone_number():
         phone_number = input().strip()
 
         if phone_number == '0':
-            print('Exiting patient creation...')
+            print('Exiting doctor creation...')
             return
         elif phone_number == '':
             print('Contact number cannot be empty. Please try again.')
@@ -78,93 +77,107 @@ def doctor_phone_number():
 
 def doctor_available():
     availability = []
-    days = ['Mon.','Tues.','Wed.','Thurs.','Fri.']
+    days = {
+        1: 'Mon.',
+        2: 'Tues.',
+        3: 'Wed.',
+        4: 'Thurs.',
+        5: 'Fri.'
+    }
 
     # ask user to choose day of the week and 
-    print('1.) Mon.')
-    print('2.) Tues.')
-    print('3.) Wed.')
-    print('4.) Thurs.')
-    print('5.) Fri.')
+    print('0.) Save and Exit')
+    print('1.) Monday')
+    print('2.) Tuesday')
+    print('3.) Wednesday')
+    print('4.) Thursday')
+    print('5.) Friday')
 
     while True:
         print('Enter practitioner availability (1-5):')
 
         day_input = input().strip()
 
-        # Availability input validations
+        # Availability input validations.
         if day_input == '':
             print('Availability is a required field. Please try again.')
             continue
 
         if not day_input.isnumeric():
             print('Value must be numeric.')
+            continue
 
         if len(day_input) > 1:
             print('Value cannot exceed one number. Please try again.')
+            continue
 
-        if day_input not in['1','2','3','4','5']:
+        if day_input not in['0', '1', '2', '3', '4', '5']:
             print('Please choose a listed option.')
+            continue
 
+        day_input = int(day_input)
 
-        if day_input in['1','2','3','4','5']:
-            # pop corresponding index from days into availability
-            if day_input == '1':
-                availability.append(days.pop(0)) 
-            elif day_input == '2':
-                availability.append(days.pop(1)) 
-            elif day_input == '3':
-                availability.append(days.pop(2))
-            elif day_input == '4':
-                availability.append(days.pop(3))
-            else:
-                availability.append(days.pop(4))
-    
-    # availability.join()
-    availability = availability.join()
+        if day_input == 0:
+            print('Exiting record creation...')
+            break
+        
+        # .pop() corresponding index from 'days' into 'availability'.
+        if days[day_input] in availability:
+            print(f'{days[day_input]} has already been added to the record.')
 
-        # Catch KeyError, IndexError, Exception
+        availability.append(days[day_input])
+        print(f'{days[day_input]} has been added to the record.')
+        print(f'Practitioner Schedule: {availability}')
+
+        if len(availability) == 5:
+            print('Max availability reached.')
+            break
+        
+    availability = ', '.join(availability)
+    return availability
+
+    # Catch KeyError, IndexError, Exception
 
 
 # ================================== Creating Doctor Records ======================================================================
 def create_doctor_record():
     
-    print('*Note: Information is saved as its entered; cancelling patient creation does not cancel data writing to the file.')
+    print('*Note: Information is saved as its entered; cancelling doctor record creation does not cancel data writing to the file.\n')
 
     while True: # Validation loop for doctor record creation prompt.
 
-        print('Would you like to create a new patient record? (Y/N)') # Confirmation is revisited every loop.
-        new_patient = input().upper().strip()
+        print('Would you like to create a new practitioner record? (Y/N)') # Confirmation is revisited every loop.
+        new_doctor = input().upper().strip()
 
-        if new_patient == '':
+        if new_doctor == '':
             print('Input cannot be empty. Please try again.')
             continue
-        elif new_patient not in ['Y', 'N']:
+        elif new_doctor not in ['Y', 'N']:
             print('Invalid input. Please enter "Y" or "N".')
             continue
-        elif new_patient == 'N':
-            print('Exiting patient record creation...')
+        elif new_doctor == 'N':
+            print('Exiting practitioner record creation...')
             return
-        while True: # Nested validation loop for patient record creation.
+        while True: # Nested validation loop for doctor record creation.
 
-            print('*To cancel patient creation, type "0" at any prompt.\n')
+            print('*To cancel practitioner record creation, type "0" at any prompt.\n')
 
             # Formatting user input into .
             name = doctor_name_format()
             print(f'Name: {name}')
-            append_record('Name', name) 
+            append_record('Full Name', name) 
 
             specialty = specialty_format()
-            print(f'Age: {specialty}')
-            append_record('Age', specialty)
+            print(f'Specialty: {specialty}')
+            append_record('Specialty', specialty)
 
             phone = doctor_phone_number()
             print(f'Contact Number: {phone}')
             append_record('Phone', phone)
 
             available = doctor_available()
-            print(f'Address: {available}')
-            append_record('Address', available)
+            print(f'Availability: {available}')
+            append_record('Availability', available)
 
-            print('----- Patient record created successfully. -----\n')
+            print('----- Practitioner record created successfully. -----\n')
             break
