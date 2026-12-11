@@ -22,14 +22,12 @@ def create_patient_system(): # Creating record system file if it does not exist.
     except Exception:
         print('----- Something went wrong! Please try again. -----')
 
-def append_record(info, value): # Takes patient info name, patient info value as parameters.
+def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_patient_record().
 
     FILE_NAME = 'data/PatientMaster.txt'
 
     try:
         with open(FILE_NAME, 'a') as file: # Opening in append mode so as to not overwrite file contents.
-
-            # ---- USE .SEEK() METHOD HERE?? Look into a way to seperate each record... -----
 
             file.write(f'{info}: {value}\n')
     except Exception:
@@ -65,7 +63,7 @@ def address_format(): # Validates address input. Because addresses contain lette
         else:
             return address
 
-def phone_format(): # Validates phone input.
+def phone_format(): # Initiates and validates phone input.
     while True:
         print("Enter patient contact number (e.g. '012-345-6789'):")
         phone_number = input().strip()
