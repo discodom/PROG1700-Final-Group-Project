@@ -13,8 +13,3 @@ Age: 19
 Address: 1122 Macintosh Drive
 Phone: 9023203245
 Date of birth: 2002-01-01
-Name: Daniel Bondy Diaz
-Age: 20
-Address: 262 Ferris Wheel Dr.
-Phone: 902-524-0219
-Date of birth: 2006-01-27

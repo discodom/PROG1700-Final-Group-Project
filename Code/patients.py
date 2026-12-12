@@ -51,7 +51,9 @@ def date_format(): # Validates date input using datetime library.
                 continue
             except Exception as e:
                 print(f'Unexpected Error: {e}')
-
+        if birth_date == '0':
+            print('Exiting record creation...')
+            exit()
 def address_format(): # Validates address input. Because addresses contain letters, numbers, and special characters, anything is valid.
     while True:
         print("Enter patient address: (e.g. '393 Sunset Rd.)")
@@ -108,6 +110,7 @@ def age_format(): # Validates age input.
     if age == '0':
         print('Exiting record creation...')
         exit()
+
 def name_format(): # Validates name input.
     while True:
         print('Enter patient full name (no special characters):')

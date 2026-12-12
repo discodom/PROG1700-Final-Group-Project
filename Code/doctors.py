@@ -107,13 +107,13 @@ def doctor_available(): # Allows the user to attach specific days of the week to
         4: 'Thurs.',
         5: 'Fri.'
     }
-
-    print('0.) Exit')
+    
     print('1.) Monday')
     print('2.) Tuesday')
     print('3.) Wednesday')
     print('4.) Thursday')
     print('5.) Friday')
+    print('6.) Finish ')
 
     while True:
         print("Enter practitioner availability ('1-5'; type '6' to finish record creation):")
@@ -133,7 +133,7 @@ def doctor_available(): # Allows the user to attach specific days of the week to
             print('Value cannot exceed one number. Please try again.')
             continue
 
-        if day_input not in['0', '1', '2', '3', '4', '5', '6']:
+        if day_input not in['1', '2', '3', '4', '5', '6']:
             print('Please choose a listed option.')
             continue
 
