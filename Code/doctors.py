@@ -11,7 +11,7 @@ import csv
 
 # ============================== Defining Functions ===========================================================================
 
-def create_doctor_system(): # Creating record system file if it does not exist.
+def create_doctor_system(): # Creating record system file if it does not exist. To be called in menu.py alongside create_doctor_record().
 
     FILE_NAME = 'data/DoctorDetails.csv'
 
@@ -115,16 +115,16 @@ def doctor_available(): # Allows the user to attach specific days of the week to
         4: 'Thurs.',
         5: 'Fri.'
     }
-    
+
+    print('0.) Finish ')
     print('1.) Monday')
     print('2.) Tuesday')
     print('3.) Wednesday')
     print('4.) Thursday')
     print('5.) Friday')
-    print('6.) Finish ')
-
+    
     while True:
-        print("Enter practitioner availability ('1-5'; type '6' to finish record creation):")
+        print("Enter practitioner availability ('1-5'; type '0' to finish record creation):")
 
         day_input = input().strip()
 
@@ -141,11 +141,11 @@ def doctor_available(): # Allows the user to attach specific days of the week to
             print('Value cannot exceed one number. Please try again.')
             continue
 
-        if day_input not in['1', '2', '3', '4', '5', '6']:
+        if day_input not in['0', '1', '2', '3', '4', '5']:
             print('Please choose a listed option.')
             continue
 
-        if day_input == '6':
+        if day_input == '0':
             print('Exiting record creation...')
             break
 
@@ -163,7 +163,7 @@ def doctor_available(): # Allows the user to attach specific days of the week to
             print('Max availability reached.')
             break
 
-    if day_input == '6': # Fulfills exit command within validation loop.
+    if day_input == '0': # Fulfills exit command within validation loop.
         print('Finishing record creation...')
         return ', '.join(availability)
     return ', '.join(availability)

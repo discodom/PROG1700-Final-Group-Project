@@ -11,7 +11,7 @@ from datetime import datetime # Library for date validation.
 
 # ============================== Defining Functions ===========================================================================
 
-def create_patient_system(): # Creating record system file if it does not exist.
+def create_patient_system(): # Creating record system file if it does not exist. To be called in menu.py alongside create_patient_record().
 # Moved the file inside data folder -Dom
     FILE_NAME = 'data/PatientMaster.txt'
 
@@ -31,7 +31,6 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
 
     try:
         with open(FILE_NAME, 'a') as file: # Opening in append mode so as to not overwrite file contents.
-
             file.write(f'{info}: {value}\n')
     except Exception as e:
         print(f'Unexpected Error: {e}')
