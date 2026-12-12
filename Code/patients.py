@@ -1,7 +1,8 @@
 # Daniel Bondy-Diaz
 # W0512100
-""" This program's purpose is to create a patient management system for a clinic. The system should
-allow users to manage the following information: name, age, address, contact number, birth date for each
+""" This program's purpose is to add searchable information records attached to each patient for a clinic.
+This is in conjunction with other programs to create a management system.
+The system will allow users to manage the following information: name, age, address, contact number, birth date for each
 record."""
 # 2026/11/30
 # --------------------------------------------------------------------------------------
@@ -20,7 +21,7 @@ def create_patient_system(): # Creating record system file if it does not exist.
     except FileExistsError:
         print('----- Remember: PatientMaster.txt already exists. -----\n') # This is not intended to stop the program, just to inform the user.
     except Exception as e:
-        print(e)
+        print(f'Unexpected Error: {e}')
 
 def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_patient_record().
 
@@ -31,7 +32,7 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
 
             file.write(f'{info}: {value}\n')
     except Exception as e:
-        print(e)
+        print(f'Unexpected Error: {e}')
 
 def date_format(): # Validates date input using datetime library.
     while True:
@@ -40,7 +41,7 @@ def date_format(): # Validates date input using datetime library.
 
         if birth_date == '0':
             print('Exiting patient creation...')
-            return
+            break
         else:
             try:
                 formatted = datetime.strptime(birth_date, "%Y-%m-%d").date()
@@ -49,7 +50,7 @@ def date_format(): # Validates date input using datetime library.
                 print('Invalid date format. Please try again')
                 continue
             except Exception as e:
-                print(e)
+                print(f'Unexpected Error: {e}')
 
 def address_format(): # Validates address input. Because addresses contain letters, numbers, and special characters, anything is valid.
     while True:
@@ -58,12 +59,14 @@ def address_format(): # Validates address input. Because addresses contain lette
 
         if address == '0':
             print('Exiting patient creation...')
-            return
+            break
         elif address == '':
             print('Address cannot be empty. Please try again.')
             continue
-        else:
-            return address
+        return address
+    if address == '0':
+        print('Exiting record creation...')
+        exit()
 
 def phone_format(): # Initiates and validates phone input.
     while True:
@@ -72,15 +75,24 @@ def phone_format(): # Initiates and validates phone input.
 
         if phone_number == '0':
             print('Exiting patient creation...')
-            return
+            break
         elif phone_number == '':
             print('Contact number cannot be empty. Please try again.')
             continue
         elif not phone_number.replace('-', '').isdigit():
             print('Contact number must contain only digits and dashes. Please try again.')
             continue
-        else:
-            return phone_number
+        elif len(phone_number) != 12:
+            print('Phone must be 12 characters.')
+            continue
+        elif '-' not in phone_number:
+            print("Phone number must contain hyphens.")
+            continue
+        return phone_number
+    if phone_number == '0':
+        print('Exiting record creation...')
+        exit()
+
 def age_format(): # Validates age input.
     while True:
         print("Enter patient age (e.g. '20'):")
@@ -88,13 +100,14 @@ def age_format(): # Validates age input.
 
         if age == '0':
             print('Exiting patient creation...')
-            return
+            break
         elif not age.replace(' ','').isdigit():
             print('Age must be numeric.')
             continue
-        else:
-            return age
-
+        return age
+    if age == '0':
+        print('Exiting record creation...')
+        exit()
 def name_format(): # Validates name input.
     while True:
         print('Enter patient full name (no special characters):')
@@ -102,16 +115,20 @@ def name_format(): # Validates name input.
 
         if name == '0':
             print('Exiting patient creation...')
-            return
+            break
         elif name == '':
             print('Name field cannot be empty.')
             continue
         elif not name.replace(' ','').isalpha():
             print('Name must be alphabetical. Please try again.')
             continue
-        else:
-            return name
+        return name
+    if name == '0':
+        print('Exiting record creation...')
+        exit()
+        
 # ================================== Creating Patient Records ======================================================================
+
 def create_patient_record(): # Continously creating a new patient record until user decides to stop.
 # fixed issue with wrong grammar - Dom
     print('*Note: Information is saved as its entered; cancelling patient creation does not cancel data writing to the file.')
@@ -157,4 +174,4 @@ def create_patient_record(): # Continously creating a new patient record until u
             append_record('Date of birth', birth_date)
 
             print('----- Patient record created successfully. -----\n')
-            break
+            break # Returns user to the main menu. 

@@ -1,12 +1,15 @@
 # Daniel Bondy-Diaz
 # W0512100
-""" This program's purpose is to create a doctor management system for a clinic. The system should
-allow users to manage the following information: doctor's full name, specialty, contact number, and available days in each
+""" This program's purpose is to add searchable information records attached to each doctor for a clinic. 
+This is in conjunction with other programs to create a management system.
+The program should allow users to manage the following information: doctor's full name, specialty, contact number, and available days in each
 record."""
 # 2026/11/30
 # --------------------------------------------------------------------------------------
 
 import csv
+
+# ============================== Defining Functions ===========================================================================
 
 def create_doctor_system(): # Creating record system file if it does not exist.
 
@@ -18,8 +21,8 @@ def create_doctor_system(): # Creating record system file if it does not exist.
     except FileExistsError:
         print('----- Remember: DoctorsDetail.csv already exists. -----\n') # This is not intended to stop the program, just to inform the user.
     except Exception as e:
-        print(e)
-
+        print(f'Unexpected Error: {e}')
+# --------------------------------------------------------------------------------------------------------------------------------------------------
 def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_doctor_record().
 
     FILE_NAME = 'data/DoctorDetails.csv'
@@ -28,16 +31,16 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
         with open(FILE_NAME, 'a', newline='') as file: # Opening in append mode so as to not overwrite file contents.
 
             file.write(f'{info}: {value}\n') # Writes the line to the file, same format as patients.py.
-    except Exception:
-        print('Something went wrong, please try again.')
-
-def doctor_name_format():
+    except Exception as e:
+        print(f'Unexpected Error: {e}')
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+def doctor_name_format(): # Accepting and validating name input.
     while True:
         print('Enter practitioner full name (no special characters):')
         doctor_name = input().strip()
 
         if doctor_name == '0':
-            return
+            break
         elif doctor_name == '':
             print('Practitioner name cannot be empty ')
             continue
@@ -45,37 +48,57 @@ def doctor_name_format():
             print('Name must be alphabetical, please try again.')
             continue
         return doctor_name
-
-def specialty_format(): # Initiating and validating specialty input.
+    
+    if doctor_name == '0': # Fulfills exit command within validation loop.
+        print('Exiting record creation...')
+        exit()
+    
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+def specialty_format(): # Accepting and validating specialty input.
     while True:
         print('Enter practitioner specialty (no special characters):')
         doctor_specialty = input().strip()
 
         if doctor_specialty == '0':
-            return
+            break
         elif doctor_specialty == '':
             print('Specialty is a required field, please enter a value.')
         elif not doctor_specialty.replace(' ','').isalpha():
             print('Specialty must be alphabetical, please try again.')
         return doctor_specialty
-
-def doctor_phone_number():
+    
+    if doctor_specialty == '0':
+        print('Exiting record creation...') # Fulfills exit command within validation loop.
+        exit()
+    
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+def doctor_phone_number(): # Validating phone input.
     while True:
-        print("Enter practitioner contact number (e.g. '012-345-6789'):")
+        print("Enter practitioner contact number. Must be 12 characters. (e.g. '012-345-6789'):")
         phone_number = input().strip()
 
         if phone_number == '0':
             print('Exiting doctor creation...')
-            return
+            break
         elif phone_number == '':
             print('Contact number cannot be empty. Please try again.')
             continue
         elif not phone_number.replace('-', '').isdigit():
             print('Contact number must contain only digits and dashes. Please try again.')
             continue
+        elif len(phone_number) != 12:
+            print('Phone must be 12 characters.')
+            continue
+        elif '-' not in phone_number:
+            print("Phone number must contain hyphens.")
+            continue
         return phone_number
-
-def doctor_available():
+    
+    if phone_number == '0': # Fulfills exit command within validation loop.
+        print('Exiting record creation...')
+        exit()
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+def doctor_available(): # Allows the user to attach specific days of the week to the record.
     availability = []
     days = {
         1: 'Mon.',
@@ -85,7 +108,6 @@ def doctor_available():
         5: 'Fri.'
     }
 
-    # ask user to choose day of the week and 
     print('0.) Exit')
     print('1.) Monday')
     print('2.) Tuesday')
@@ -94,11 +116,11 @@ def doctor_available():
     print('5.) Friday')
 
     while True:
-        print('Enter practitioner availability (1-5, 0 to finish record creation):')
+        print("Enter practitioner availability ('1-5'; type '6' to finish record creation):")
 
         day_input = input().strip()
 
-        # Availability input validations.
+        # Validating user inputs, ensuring they can only choose what's displayed
         if day_input == '':
             print('Availability is a required field. Please try again.')
             continue
@@ -111,15 +133,15 @@ def doctor_available():
             print('Value cannot exceed one number. Please try again.')
             continue
 
-        if day_input not in['0', '1', '2', '3', '4', '5']:
+        if day_input not in['0', '1', '2', '3', '4', '5', '6']:
             print('Please choose a listed option.')
             continue
 
-        day_input = int(day_input) # Converting to int for key:value pair retrieval
-
-        if day_input == 0:
+        if day_input == '6':
             print('Exiting record creation...')
             break
+
+        day_input = int(day_input) # Converting to int for key:value pair retrieval
         
         # append user input index from 'days' into 'availability' list.
         if days[day_input] in availability:
@@ -132,15 +154,15 @@ def doctor_available():
         if len(availability) == 5:
             print('Max availability reached.')
             break
-        
-    availability = ', '.join(availability)
-    return availability
 
-    # Catch KeyError, IndexError, Exception
+    if day_input == '6': # Fulfills exit command within validation loop.
+        print('Finishing record creation...')
+        return ', '.join(availability)
+    return ', '.join(availability)
 
 
 # ================================== Creating Doctor Records ======================================================================
-def create_doctor_record():
+def create_doctor_record(): # Calls all previous functions, creates a mini-menu.
     
     print('*Note: Information is saved as its entered; cancelling doctor record creation does not cancel data writing to the file.\n')
 
@@ -162,10 +184,10 @@ def create_doctor_record():
 
             print('*To cancel practitioner record creation, type "0" at any prompt.\n')
 
-            # Formatting user input into .
+            # Combining input/validations from all functions.
             name = doctor_name_format()
             print(f'Name: {name}')
-            append_record('Full Name', name) 
+            append_record('Full Name', name)
 
             specialty = specialty_format()
             print(f'Specialty: {specialty}')
@@ -180,4 +202,4 @@ def create_doctor_record():
             append_record('Availability', available)
 
             print('----- Practitioner record created successfully. -----\n')
-            break
+            break # Returns user to the main menu.
