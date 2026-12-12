@@ -42,6 +42,7 @@ def doctor_management():
 
 def schedule_appointments():
     Code.appointments.create_appointment_master()
+    Code.appointments.appointment_menu()
 def view_reports():
     print("Waiting for this to be implemented")
     

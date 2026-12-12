@@ -19,6 +19,7 @@ def create_appointment(patient_name,doctor_name,appointment_date):
     new_appointment=(patient_name+", "+doctor_name+", "+appointment_date+"\n")
     with open('data/AppointmentMaster.txt','a') as file_stream:
         file_stream.write(new_appointment)
+        print("------Appointment Created Successfully!------")
 
 def doctor_input_check(): 
     while True:
@@ -35,17 +36,20 @@ def doctor_availabilty():
     doctor_input=doctor_input_check()
     read_file=csv.reader(open('data/DoctorsDetails.csv','r'))
     for line in read_file:
-        if doctor_input in line['Name'] or line['Age']:
-            print(f"Dr.{line['Name']} the {line['Age']} specialist is available during {line['Address']}")
-            return line['Address'],line['Name']
+        if doctor_input in line['Full Name'] or line['Specialty']:
+            print(f"Dr.{line['Full Name']} the {line['Specialty']} specialist is available during {line['Address']}")
+            return line['Availability'],line['Full Name']
 
-def check_doctor_available():
+def check_doctor_available(doctor_name):
     while True:
-        user_date=input("On which day would you like your appointment?")
+        user_date=input("On which day would you like your appointment?\n").strip()
         read_file=csv.reader(open('data/DoctorsDetails.csv','r'))
         for line in read_file:
-            if user_date in line['Address']:
-                print(f"Dr.") #oz finish this please -oz
+            if (user_date in line['Availability']) and (line['Full Name']==doctor_name):
+                print(f"Dr.{doctor_name} will be available on {user_date}.")
+                return user_date
+            else:
+                print(f"Dr.{doctor_name} will not be available on {user_date}, please try again...\n")
 
 
 #------main section------
@@ -63,6 +67,7 @@ def appointment_menu():
             break
     
     availabilty,doctor_name=doctor_availabilty()
+    appointment_date=check_doctor_available(doctor_name)
     create_appointment(patient_name,doctor_name,appointment_date)
-
+    print(f"{patient_name}, your appointment with Dr.{doctor_name} is on {appointment_date}, see you then!")
     return
