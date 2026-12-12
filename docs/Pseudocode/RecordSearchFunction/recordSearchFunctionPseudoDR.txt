@@ -1,0 +1,145 @@
+PROGRAM record Serach, modifiy, and Delet
+
+SET RECORD_FILES:
+    "1" = patents file,     recrods start with "Name: "
+    "2" = Doctors fil,      records starts with "full Name: "
+    "3" = appointmens file, records strat with "" (evry line is it's own recrod)
+
+set choises:
+    "1" = serach
+    "2" = Modfy
+    "3" = delte
+
+FUNCITON read_lines (file_path)
+    create a emtpy list calld all_lines
+    TRY to opne the fil
+        for each lines in the file
+            REMOVE extar space and the new lin from the line
+            if the line are not empyt THEN
+                ADD the lne too all_lines
+            end IF
+        END for
+    IF the file is not foudn THEN
+        print "File not found."
+    retrun all_lines
+END FUNCTON
+
+function save_lines (file_path, all_lines)
+    OPEN the file for apending (adds to the end of what was ther befor)
+    FOR each line in all_lines
+        wirte the line and a new lien to the file
+    end FOR
+END function
+
+FUNCTION make_recrods (all_lines, start_text)
+    CREATE an empyt list calld all_records
+    FOR eahc line in all_lines
+        if the line start wiht start_text THEN
+            strat a new record with this line in it
+            ADD the new recrod in all_records
+        ELSE if atleast one recrod exist THEN
+            add the line to the most recnt records
+        END IF
+    end for
+    RETRUN all_records
+END FUNCTION
+
+FUNCTION run_record_acton (action, file_path, start_text)
+    read the lines form the file
+    GROPU the line into records
+
+    ask the user too type a name to serch for
+    IF the serach word are blnk THEN
+        PRINT "Please type something to search for."
+        stop the funtion
+    END if
+
+    CREATE a emtpy list calld matching_positions
+    for each records
+        IF the serach word is insied the first lien of the record THEN
+            add that records postion to matching_positions
+        END IF
+    end FOR
+
+    IF thier are no matchs THEN
+        print "Could not find a matching record."
+        STOP the fucntion
+    END IF
+
+    for each matchs
+        PRINT it's numbre (staring at 1)
+        print evry lines of that record
+    END FOR
+
+    if the acton are serach THEN
+        STOP the funtion (searchin is dun)
+    END IF
+
+    set chosen_number = 1
+    IF thre is more then one match THEN
+        ASK the user witch numbre they wants (entr to cancel)
+        IF the user did not typed a valdi number from the lsit THEN
+            PRINT "Nothing was changed."
+            stop the fuction
+        END IF
+        SET chosen_numbr = the number the user type
+    end IF
+    set record_postion = matching_positions at chosen_number
+
+    IF the acton is modfy THEN
+        IF the recrod type are appointmens (start_text is blnk) THEN
+            ask the user to type the ful updated appointmnet
+            if the user typed somthing THEN
+                REPLACE the old recrod with the new lin
+            END IF
+        ELSE
+            creat a emtpy list calld new_record
+            FOR each lien in the choosen record
+                split the line into a feild name and a feild valeu
+                ASK the user for a new valeu (Enter keep the old on)
+                if the user typed nothng THEN
+                    ADD the old line to new_recrod
+                ELSE
+                    add "field name: new value" to new_record
+                END IF
+            end FOR
+            REPLCE the old record with new_record
+        END IF
+    ELSE (the acton is delet)
+        ask the user "Permanently delete this record? (y/n)"
+        IF the user anwsered y THEN
+            PRINT "Nothing was changed."
+            stop the fuction
+        end IF
+        REMOVE the choosen recrod from all_records
+    END IF
+
+    create a emtpy list calld lines_to_save
+    FOR eahc record in all_records
+        for each lien in the record
+            ADD the line too lines_to_save
+        END for
+    END FOR
+    SAVE lines_to_save to the fil
+    print "Done."
+END FUNCTION
+
+function menu
+    print "1. Search"
+    PRINT "2. modify"
+    PRINT "3. Delte"
+    ask the user too choose 1 to 3 (action_choice)
+
+    PRINT "1. patents"
+    print "2. Doctors"
+    PRINT "3. appointmens"
+    ASK the user to choos 1 to 3 (record_type_choice)
+
+    if action_choice is not valid AND record_type_choice is not vaild THEN
+        PRINT "Invalid choice. Nothing was done."
+        stop the funtion
+    END IF
+
+    GET the fil path and start text for the choosen record type
+    call run_record_acton with the choosen action, fil path, and start text
+END FUNCTION

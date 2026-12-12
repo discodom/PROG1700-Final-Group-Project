@@ -1,0 +1,71 @@
+
+FUNCTION user_choice
+    TRY
+        ASK the user to enter a number from 1 to 6
+        IF the number is bigger than 6 THEN
+            PRINT "Please choose options 1 through 6."
+            RETURN blank
+        END IF
+        RETURN the number
+    IF the user did not type a number THEN
+        PRINT "Wrong input. Must be a number between 1 and 6."
+        RETURN blank
+    IF the user pressed Ctrl+C (CONSOLE BREAK) THEN
+        RETURN 6
+    IF anything else goes wrong THEN
+        PRINT an error message
+        RETURN blank
+END FUNCTION
+
+FUNCTION show_menu
+    PRINT "1. Manage Patients"
+    PRINT "2. Manage Doctors"
+    PRINT "3. Schedule Appointments"
+    PRINT "4. View Reports"
+    PRINT "5. Search, Modify, or Delete Records"
+    PRINT "6. Exit this application"
+END FUNCTION
+
+FUNCTION patient_management
+    CREATE the patient system
+    CREATE a patient record
+END FUNCTION
+
+FUNCTION doctor_management
+    CREATE the doctor system
+    CREATE a doctor record
+    WAIT 2 seconds
+END FUNCTION
+
+FUNCTION schedule_appointments
+    CREATE the appointment master
+END FUNCTION
+
+FUNCTION view_reports
+    PRINT "Waiting for this to be implemented"
+END FUNCTION
+
+FUNCTION run_menu
+    REPEAT forever
+        PRINT the title "Clinic Management System Menu"
+        CALL show_menu
+        SET choice = CALL user_choice
+
+        IF choice is "1" THEN
+            CALL patient_management
+        ELSE IF choice is "2" THEN
+            CALL doctor_management
+        ELSE IF choice is "3" THEN
+            CALL schedule_appointments
+        ELSE IF choice is "4" THEN
+            CALL view_reports
+        ELSE IF choice is "5" THEN
+            OPEN the record search menu 
+        ELSE IF choice is "6" THEN
+            PRINT "Goodbye!"
+            STOP the loop
+        ELSE IF choice is not blank THEN
+            PRINT "Invalid choice. Please select a valid option."
+        END IF
+    END REPEAT
+END FUNCTION
