@@ -22,7 +22,9 @@ def create_doctor_system(): # Creating record system file if it does not exist.
         print('----- Remember: DoctorsDetail.csv already exists. -----\n') # This is not intended to stop the program, just to inform the user.
     except Exception as e:
         print(f'Unexpected Error: {e}')
+
 # --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_doctor_record().
 
     FILE_NAME = 'data/DoctorDetails.csv'
@@ -33,7 +35,9 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
             file.write(f'{info}: {value}\n') # Writes the line to the file, same format as patients.py.
     except Exception as e:
         print(f'Unexpected Error: {e}')
+
 # --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def doctor_name_format(): # Accepting and validating name input.
     while True:
         print('Enter practitioner full name (no special characters):')
@@ -54,6 +58,7 @@ def doctor_name_format(): # Accepting and validating name input.
         exit()
     
 # --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def specialty_format(): # Accepting and validating specialty input.
     while True:
         print('Enter practitioner specialty (no special characters):')
@@ -72,6 +77,7 @@ def specialty_format(): # Accepting and validating specialty input.
         exit()
     
 # --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def doctor_phone_number(): # Validating phone input.
     while True:
         print("Enter practitioner contact number. Must be 12 characters. (e.g. '012-345-6789'):")
@@ -97,7 +103,9 @@ def doctor_phone_number(): # Validating phone input.
     if phone_number == '0': # Fulfills exit command within validation loop.
         print('Exiting record creation...')
         exit()
+
 # --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def doctor_available(): # Allows the user to attach specific days of the week to the record.
     availability = []
     days = {

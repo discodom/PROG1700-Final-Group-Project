@@ -22,6 +22,8 @@ def create_patient_system(): # Creating record system file if it does not exist.
         print('----- Remember: PatientMaster.txt already exists. -----\n') # This is not intended to stop the program, just to inform the user.
     except Exception as e:
         print(f'Unexpected Error: {e}')
+        
+# --------------------------------------------------------------------------------------------------------------------------------------------------
 
 def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found in the function call's arguments - see create_patient_record().
 
@@ -33,6 +35,8 @@ def append_record(info, value): # e.g. (Name: 'Joe') Their values can be found i
             file.write(f'{info}: {value}\n')
     except Exception as e:
         print(f'Unexpected Error: {e}')
+
+# --------------------------------------------------------------------------------------------------------------------------------------------------
 
 def date_format(): # Validates date input using datetime library.
     while True:
@@ -54,6 +58,9 @@ def date_format(): # Validates date input using datetime library.
         if birth_date == '0':
             print('Exiting record creation...')
             exit()
+
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def address_format(): # Validates address input. Because addresses contain letters, numbers, and special characters, anything is valid.
     while True:
         print("Enter patient address: (e.g. '393 Sunset Rd.)")
@@ -69,6 +76,8 @@ def address_format(): # Validates address input. Because addresses contain lette
     if address == '0':
         print('Exiting record creation...')
         exit()
+
+# --------------------------------------------------------------------------------------------------------------------------------------------------
 
 def phone_format(): # Initiates and validates phone input.
     while True:
@@ -95,6 +104,8 @@ def phone_format(): # Initiates and validates phone input.
         print('Exiting record creation...')
         exit()
 
+# --------------------------------------------------------------------------------------------------------------------------------------------------
+
 def age_format(): # Validates age input.
     while True:
         print("Enter patient age (e.g. '20'):")
@@ -110,6 +121,8 @@ def age_format(): # Validates age input.
     if age == '0':
         print('Exiting record creation...')
         exit()
+
+# --------------------------------------------------------------------------------------------------------------------------------------------------
 
 def name_format(): # Validates name input.
     while True:
