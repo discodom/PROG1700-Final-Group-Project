@@ -17,7 +17,7 @@ def create_appointment_master(): #creating the appointment master file if it doe
 
 def create_appointment(patient_name,doctor_name,appointment_date):
     new_appointment=(patient_name+", "+doctor_name+", "+appointment_date+"\n")
-    with open('AppointmentMaster.txt','a') as file_stream:
+    with open('data/AppointmentMaster.txt','a') as file_stream:
         file_stream.write(new_appointment)
 
 def doctor_input_check(): 

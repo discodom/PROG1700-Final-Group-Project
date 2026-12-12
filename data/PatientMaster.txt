@@ -1,10 +1,15 @@
 Name: Jeffery Smith
 Age: 19
 Address: 112 Macintosh Drive
-Phone: 9023213245
-Date of birth: 2007-01-01
+Phone: 9023218989
+Date of birth: 2008-02-02
 Name: David Kristiansen
 Age: 45
 Address: 123 Color Wheel Street
 Phone: 902-321-1231
 Date of birth: 1881-01-01
+Name: Jeffery Matthews
+Age: 19
+Address: 1122 Macintosh Drive
+Phone: 9023203245
+Date of birth: 2002-01-01
