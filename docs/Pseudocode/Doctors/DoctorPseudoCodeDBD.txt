@@ -1,0 +1,193 @@
+FUNCTION create_doctor_system() # CALLED IN MENU.PY
+    TRY:
+        OPEN FILE_NAME 'X'
+        PRINT 'Records file created'
+    EXCEPT FILE EXISTS ERROR:
+        PRINT 'DoctorsDetail.csv already exists.'
+    EXCEPT EXCEPTION:
+        PRINT EXCEPTION
+END FUNCTION
+
+FUNCTION append_record(info, value)
+    TRY:
+        OPEN FILE_NAME 'A'
+            WRITE info, value INTO FILE_NAME
+    EXCEPT EXEPTION:
+        PRINT EXCEPTION
+END FUNCTION
+
+FUNCTION doctor_name_format()
+    WHILE LOOP
+        PRINT 'Enter practitioner full name:'
+        ASK user for input, variable name: doctor_name
+
+        IF doctor_name == '0':
+            BREAK
+        ELSE IF doctor_name == '':
+            PRINT 'practitioner name cannout be empty'
+            CONTINUE
+        ELSE IF doctor_name IS NOT alphabetical:
+            PRINT 'Name must be alphabetical, please try again'
+            CONTINUE
+        ELSE
+            RETURN doctor_name
+        END IF
+    END LOOP
+
+    IF doctor_name == '0'
+        print 'Exiting record creation...'
+        EXIT()
+    END IF
+END FUNCTION
+
+FUNCTION specialty_format():
+    WHILE LOOP 
+        PRINT 'Enter practitioner specialty:
+        ASK user for INPUT(), variable name: doctor_specialty
+
+        IF doctor_specialty == '0':
+            BREAK
+        ELSE IF doctor_specialty == '':
+            PRINT 'specialty is a required field, please enter a value"
+             ELSE IF doctor_specialty is not alphabetic:
+            PRINT "Specialty must be alphabetical, please try again."
+        END IF
+
+        RETURN doctor_specialty
+    END LOOP
+
+    IF doctor_specialty equals "0":
+        PRINT "Exiting record creation..."
+        EXIT()
+    END IF
+END FUNCTION
+
+FUNCTION doctor_phone_number()
+    WHILE LOOP
+        PRINT "Enter practitioner contact number. Must be 12 characters. (e.g. '012-345-6789'):"
+        ASK the user for input, called phone_number
+
+        IF phone_number equals "0":
+            PRINT "Exiting doctor creation..."
+            BREAK
+        ELSE IF phone_number is empty:
+            PRINT "Contact number cannot be empty. Please try again."
+            CONTINUE
+        ELSE IF phone_number contains anything other than digits and dashes:
+            PRINT "Contact number must contain only digits and dashes. Please try again."
+            CONTINUE
+        ELSE IF length of phone_number is not 12:
+            PRINT "Phone must be 12 characters."
+            CONTINUE
+        ELSE IF phone_number does not contain a dash:
+            PRINT "Phone number must contain hyphens."
+            CONTINUE
+        ELSE
+            RETURN phone_number
+        END IF
+    END LOOP
+
+    IF phone_number equals "0":
+        PRINT "Exiting record creation..."
+        EXIT()
+    END IF
+END FUNCTION
+
+FUNCTION doctor_available()
+    SET availability to an empty list
+    SET days = {1: 'Mon.', 2: 'Tues.', 3: 'Wed.', 4: 'Thurs.', 5: 'Fri.'}
+
+    PRINT "0. - Finish"
+    PRINT "1. - Monday"
+    PRINT "2. - Tuesday"
+    PRINT "3. - Wednesday"
+    PRINT "4. - Thursday"
+    PRINT "5. - Friday"
+
+    WHILE LOOP
+        PRINT "Enter practitioner availability ('1-5'; type '0' to finish record creation):"
+        ASK the user for input, called day_input
+
+        IF day_input is empty:
+            PRINT "Availability is a required field. Please try again."
+            CONTINUE
+        ELSE IF day_input is not numeric:
+            PRINT "Value must be numeric."
+            CONTINUE
+        ELSE IF length of day_input is more than 1:
+            PRINT "Value cannot exceed one number. Please try again."
+            CONTINUE
+        ELSE IF day_input is not "0", "1", "2", "3", "4", or "5":
+            PRINT "Please choose a listed option."
+            CONTINUE
+        ELSE IF day_input equals "0":
+            PRINT "Exiting record creation..."
+            BREAK
+        END IF
+
+        CONVERT day_input to a number
+
+        IF days at day_input is already in availability:
+            PRINT days at day_input, " has already been added to the record."
+        END IF
+
+        ADD days at day_input to availability
+        PRINT days at day_input, " has been added to the record."
+        PRINT "Practitioner Schedule: ", availability
+
+        IF length of availability equals 5:
+            PRINT "Max availability reached."
+            BREAK
+        END IF
+    END LOOP
+
+    IF day_input equals "0":
+        PRINT "Finishing record creation..."
+        RETURN availability joined by ", "
+    END IF
+    RETURN availability joined by ", "
+END FUNCTION
+
+FUNCTION create_doctor_record()
+    PRINT "Information is saved as it's entered; cancelling doctor record creation does not cancel data writing to the file."
+
+    WHILE LOOP
+        PRINT "Would you like to create a new practitioner record? (Y/N)"
+        ASK the user for input, called new_doctor
+        SET new_doctor to its upper-case form
+
+        IF new_doctor is empty:
+            PRINT "Input cannot be empty. Please try again."
+            CONTINUE
+        ELSE IF new_doctor is not "Y" or "N":
+            PRINT "Invalid input. Please enter "Y" or "N"."
+            CONTINUE
+        ELSE IF new_doctor equals "N":
+            PRINT "Exiting practitioner record creation..."
+            STOP the function
+        END IF
+
+        LOOP forever
+            PRINT "To cancel practitioner record creation, type "0" at any prompt."
+
+            CALL doctor_name_format, SET result to name
+            PRINT "Name: ", name
+            CALL append_record with "Full Name" and name
+
+            CALL specialty_format, SET result to specialty
+            PRINT "Specialty: ", specialty
+            CALL append_record with "Specialty" and specialty
+
+            CALL doctor_phone_number, SET result to phone
+            PRINT "Contact Number: ", phone
+            CALL append_record with "Phone" and phone
+
+            CALL doctor_available, SET result to available
+            PRINT "Availability: ", available
+            CALL append_record with "Availability" and available
+
+            PRINT "Practitioner record created successfully."
+            BREAK
+        END LOOP
+    END LOOP
+END FUNCTION

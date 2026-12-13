@@ -1,0 +1,158 @@
+FUNCTION create_patient_system()
+    TRY:
+        OPEN FILE_NAME, 'X'
+        PRINT 'Records file created'
+    EXCEPT FILE EXISTS ERROR:
+        PRINT 'PatientMaster.txt already exists.'
+    EXCEPT EXCEPTION AS ALIAS:
+        PRINT EXCEPTION ALIAS
+END FUNCTION
+
+FUNCTION append_record(info,value)
+    TRY:
+        OPEN FILE_NAME, 'A'
+        WRITE info, value IN FILE_NAME
+    EXCEPT EXCEPTION:
+        PRINT EXCEPTION
+END FUNCTION
+
+FUNCTION date_format()
+    WHILE LOOP
+        PRINT "ENTER PATIENT BIRTH DATE"
+        INPUT()
+        IF birth_date == '0':
+            PRINT 'Exiting patient creation...'
+            EXIT()
+        ELSE:
+            TRY:
+                parsing birth_date as standard date date_format
+                RETURN birth_date
+            IF INPUT invalid:
+                PRINT 'Invalid date format. Please try again.'
+                CONTINUE
+            END IF
+            IF unexpected error:
+                PRINT error message
+            END IF
+        END IF
+    END LOOP
+END FUNCTION
+
+FUNCTION address_format()
+    WHILE LOOP
+        PRINT "Enter patient address:"
+        ASK user for input
+        IF address equals "0":
+            PRINT "Exiting patient creation..."
+            EXIT()
+        ELSE IF address is empty:
+            PRINT "Address cannot be empty. Please try again."
+            CONTINUE
+        ELSE
+            RETURN address
+        END IF
+    END LOOP
+END FUNCTION
+
+FUNCTION phone_format()
+    WHILE LOOP
+        PRINT "Enter patient contact number (e.g. '012-345-6789'):"
+        ASK the user for input, called phone_number
+        IF phone_number equals "0":
+            PRINT "Exiting patient creation..."
+            EXIT()
+        ELSE IF phone_number is empty:
+            PRINT "Contact number cannot be empty. Please try again."
+            CONTINUE
+        ELSE IF phone_number contains anything other than digits and dashes:
+            PRINT "Contact number must contain only digits and dashes. Please try again."
+            CONTINUE
+        ELSE
+            RETURN phone_number
+        END IF
+    END LOOP
+END FUNCTION
+
+FUNCTION age_format()
+    WHILE LOOP
+        PRINT "Enter patient age (e.g. '20'):"
+        ASK the user for input, called age
+        IF age equals "0":
+            PRINT "Exiting patient creation..."
+            EXIT()
+        ELSE IF age is not numeric:
+            PRINT "Age must be numeric."
+            CONTINUE
+        ELSE
+            RETURN age
+        END IF
+    END LOOP
+END FUNCTION
+
+FUNCTION name_format()
+    WHILE LOOP
+        PRINT "Enter patient full name:"
+        ASK the user for input, called name
+        IF name equals "0":
+            PRINT "Exiting patient creation..."
+            EXIT()
+        ELSE IF name is empty:
+            PRINT "Name field cannot be empty."
+            CONTINUE
+        ELSE IF name is not alphabetic:
+            PRINT "Name must be alphabetical. Please try again."
+            CONTINUE
+        ELSE
+            RETURN name
+        END IF
+    END LOOP
+END FUNCTION
+
+FUNCTION create_patient_record()
+    PRINT "Information is saved as it's entered; cancelling does not cancel data writing to the file."
+
+    WHILE LOOP
+        PRINT "Would you like to create a new patient record? (Y/N)"
+        ASK the user for input, called new_patient
+        SET new_patient to its upper-case form
+
+        IF new_patient is empty:
+            PRINT "Input cannot be empty. Please try again."
+            CONTINUE
+        ELSE IF new_patient is not "Y" or "N":
+            PRINT "Invalid input. Please enter "Y" or "N"."
+            CONTINUE
+        ELSE IF new_patient equals "N":
+            PRINT "Exiting patient record creation..."
+            STOP the function
+        END IF
+
+        LOOP forever
+            PRINT "To cancel patient creation, type "0" at any prompt."
+
+            CALL name_format, SET result to name
+            PRINT "Name: ", name
+            CALL append_record with "Name" and name
+
+            CALL age_format, SET result to age
+            PRINT "Age: ", age
+            CALL append_record with "Age" and age
+
+            CALL address_format, SET result to address
+            PRINT "Address: ", address
+            CALL append_record with "Address" and address
+
+            CALL phone_format, SET result to phone_number
+            PRINT "Contact Number: ", phone_number
+            CALL append_record with "Phone" and phone_number
+
+            CALL date_format, SET result to birth_date
+            PRINT "Date of birth: ", birth_date
+            CALL append_record with "Date of birth" and birth_date
+
+            PRINT "Patient record created successfully."
+            BREAK
+        END LOOP
+    END LOOP
+END FUNCTION
+
