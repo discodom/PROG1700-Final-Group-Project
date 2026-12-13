@@ -1,0 +1,66 @@
+FUNCTION create_appointment_master_file
+    TRY
+        WITH OPEN (appointmentmaster.txt as x)
+            PRINT file created
+        EXCEPT FILEEXISTSERROR
+            PRINT file already exists
+        EXCEPT EXCEPTION
+            PRINT error occurred
+END FUNCTION
+
+FUNCTION create_appointment(patient,doctor,date)
+    WITH OPEN (appointmentmaster.txt as append) AS filestream
+        filestream.write(patient,doctor,date)
+        PRINT appointment created
+END FUNCTION
+
+FUNCTION doctor_input
+    WHILE TRUE
+        get user input 
+        IF empty input
+            PRINT empty input error
+            CONTINUE
+        ELIF user input NOT isalpha
+            PRINT invalid character type error
+            CONTINUE
+        ELSE
+            RETURN user input 
+END FUNCTION
+
+FUNCTION doctor_available
+    doctorspecialty=doctor_input
+    READ doctordetails.csv
+    IF doctorspecialty=[doctor] OR doctorspecialty=[specialty]
+        PRINT preferred doctor or specialty is avaliable on these days: [days here]
+        RETURN doctor
+END FUNCTION
+
+FUNCTION check_if_doctor_avaliable(doctor)
+    WHILE TRUE
+        get user input
+        READ doctordetails.csv
+        IF user input is a day the doctor is avaliable
+            PRINT your chosen doctor will be avaliable
+            RETURN user input
+        ELSE
+            PRINT your chosen doctor wont be avaliable try again
+            CONTINUE
+END FUNCTION
+
+FUNCTION main_section
+    WHILE TRUE
+        get user input (patient)
+        IF empty input
+            PRINT empty input error
+            CONTINUE
+        ELIF user input NOT isalpha
+            PRINT invalid character type error
+            CONTINUE
+        ELSE
+            BREAK
+    doctor=doctor_available
+    date=check_if_doctor_avaliable(doctor)
+    create_appointment(patient,doctor,date)
+    PRINT appointment created with your chosen doctor on your chosen date
+    RETURN
+END FUNCTION
